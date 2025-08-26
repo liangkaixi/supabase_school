@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+web/node_modules/
+web/dist/
+web/.env
+*.log
+.idea/
+.vscode/
