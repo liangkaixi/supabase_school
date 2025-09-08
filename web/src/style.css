@@ -7,4 +7,13 @@
 }
 
 body { margin: 0; background: #f7f8fa; color: #222; }
-#app { padding: 20px; }
+#app { padding: 12px; }
+
+/* Mobile-friendly container and utilities */
+.container { padding: 12px; }
+.shadow-card { box-shadow: 0 8px 24px rgba(16,24,40,.08); border-radius: 12px; background: #fff; }
+
+/* Responsive headings */
+h1 { font-size: 22px; margin: 12px 0; }
+@media (min-width: 480px) { h1 { font-size: 24px; } }
+@media (min-width: 768px) { h1 { font-size: 28px; } }

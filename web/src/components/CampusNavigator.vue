@@ -20,17 +20,17 @@ const CLASSES = {
   b2: {
     name: "2 栋",
     floors: [
-      { name: "三楼", items: ["一3班", "一4班"] },
-      { name: "二楼", items: ["一5班", "一6班"] },
-      { name: "一楼", items: ["一7班", "一8班"] },
+      { name: "三楼", items: ["一8班", "一7班"] },
+      { name: "二楼", items: ["一6班", "一5班"] },
+      { name: "一楼", items: ["一4班", "一3班"] },
     ],
   },
   b3: {
     name: "3 栋",
     floors: [
-      { name: "三楼", items: ["五4班", "五3班", "五2班", "五1班"] },
-      { name: "二楼", items: ["五5班", "五6班", "五7班", "五8班"] },
-      { name: "一楼", items: ["一2班", "五11班", "五10班", "五9班"] },
+      { name: "三楼", items: ["五1班", "五2班", "五3班", "五4班"] },
+      { name: "二楼", items: ["五8班", "五7班", "五6班", "五5班"] },
+      { name: "一楼", items: ["一2班", "五9班", "五10班", "五11班"] },
     ],
   },
   b4: {
@@ -81,8 +81,8 @@ const props = defineProps({
 
 // 规范化：三年级11班 / 三 11 班 -> 三11班
 function normalizeClassName(raw) {
-  const s = (raw || '').trim();
-  if (!s) return '';
+  const s = (raw || "").trim();
+  if (!s) return "";
   let m = s.match(/(一|二|三|四|五|六)年级\s*(\d{1,2})\s*班/);
   if (m) return `${m[1]}${m[2]}班`;
   m = s.match(/(一|二|三|四|五|六)\s*(\d{1,2})\s*班/);
@@ -139,7 +139,9 @@ function renderClasses(bid, highlightName = "") {
             `<span class="tag ${x === highlightName ? "hit" : ""}">${x}</span>`
         )
         .join("");
-      return `<div class="floor${hasHit ? ' floor-hit' : ''}"><h3>${f.name}</h3><div class="tags">${items}</div></div>`;
+      return `<div class="floor${hasHit ? " floor-hit" : ""}"><h3>${
+        f.name
+      }</h3><div class="tags">${items}</div></div>`;
     })
     .join("");
   panelBody.value = html;
@@ -150,7 +152,9 @@ function moveAlong(pathSel) {
   clearRoutes();
   const hero = document.querySelector("#hero");
   const path = document.querySelector(pathSel);
-  if (!path) { return; }
+  if (!path) {
+    return;
+  }
   gsap.killTweensOf(hero);
   gsap.killTweensOf(path);
   path.classList.remove("hidden");
@@ -190,7 +194,7 @@ watch(
     moveAlong(routes[hit.bid]);
     renderClasses(hit.bid, hit.name);
   },
-  { immediate: true, flush: 'post' }
+  { immediate: true, flush: "post" }
 );
 
 function locate() {
@@ -219,7 +223,7 @@ function reset() {
   hero.setAttribute("transform", "translate(160,100) scale(0.06)");
   panelTitle.value = "请选择楼栋";
   panelBody.value =
-    '<p class="empty">点击 1~5 栋或综合楼，或在上方输入班级并“定位”。</p>';
+    '<p class="empty">点击 1~5 栋或综合楼，或在上方输入班级。</p>';
 }
 
 onMounted(() => {
@@ -246,7 +250,7 @@ onMounted(() => {
     </div>
 
     <div class="layout">
-      <div class="card">
+      <div class="card shadow-card">
         <!-- SVG 同原始代码，略作改写使用 Vue 模板 -->
         <svg id="map" viewBox="0 0 900 620" aria-label="校园平面图">
           <defs>
@@ -444,17 +448,9 @@ onMounted(() => {
         <p class="hint hint-center">白沙小学班级查询系统</p>
       </div>
 
-      <div class="card">
+      <div class="card shadow-card">
         <div class="b-head">
           <div class="b-title b-title-center">{{ panelTitle }}</div>
-        </div>
-        <div class="search">
-          <input
-            v-model="filterText"
-            @keydown.enter="locate"
-            placeholder="输入班级检索并导航（如三3班/六4班"
-          />
-          <button class="btn" @click="locate">定位</button>
         </div>
         <div v-html="panelBody"></div>
       </div>
@@ -468,18 +464,25 @@ onMounted(() => {
   margin: auto;
   padding: 16px;
 }
+
 .header {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-bottom: 10px;
 }
-.title-center { text-align: center; width: 100%; }
+
+.title-center {
+  text-align: center;
+  width: 100%;
+}
+
 .tools {
   display: flex;
   gap: 10px;
   align-items: center;
 }
+
 .btn,
 .field {
   border: 1px solid #e5e7eb;
@@ -489,47 +492,60 @@ onMounted(() => {
   font-weight: 600;
   cursor: pointer;
 }
+
 .layout {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
+
 .tools label {
   user-select: none;
 }
+
 .card {
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 10px 32px rgba(16, 24, 40, 0.08);
   padding: 12px;
 }
+
 .hint {
   color: #6b7280;
   font-size: 13px;
   margin-top: 8px;
 }
-.hint-center { text-align:center; }
+
+.hint-center {
+  text-align: center;
+}
+
 svg {
   width: 100%;
   height: auto;
   border-radius: 12px;
   background: #fff;
 }
+
 text {
   font-weight: 700;
   fill: #374151;
   pointer-events: none;
-  font-size: 18px; /* 放大平面图标签字号 */
+  font-size: 18px;
+  /* 放大平面图标签字号 */
 }
+
 .road {
   fill: #d9dee6;
 }
+
 .roadCenter {
   stroke: #9aa3af;
   stroke-width: 2;
   fill: none;
   stroke-dasharray: 6 6;
 }
+
 .building {
   fill: #eef1f6;
   stroke: #3b3f46;
@@ -539,14 +555,17 @@ text {
   cursor: pointer;
   transition: fill 0.2s, transform 0.2s;
 }
+
 .building:hover {
   fill: #ffe08a;
   transform: translateY(-1px);
 }
+
 .building.active {
   stroke: #2563eb;
   stroke-width: 3;
 }
+
 .gate {
   fill: #94a3b8;
   stroke: #334155;
@@ -554,6 +573,7 @@ text {
   rx: 8;
   ry: 8;
 }
+
 .route {
   fill: none;
   stroke: #0ea5e9;
@@ -563,41 +583,58 @@ text {
   opacity: 0.96;
   filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.45));
 }
+
 .route.hidden {
   opacity: 0;
   display: none;
 }
+
 .b-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
 }
+
 .b-title {
   font-size: 16px;
   font-weight: 800;
 }
-.b-title-center { text-align:center; width:100%; }
+
+.b-title-center {
+  text-align: center;
+  width: 100%;
+}
+
 .floor {
   margin-bottom: 10px;
 }
+
 .floor-hit {
-  background: #fff7ed; /* 温暖高亮背景 */
+  background: #fff7ed;
+  /* 温暖高亮背景 */
   border: 1px solid #fdba74;
   border-radius: 8px;
   padding: 6px;
 }
-.floor-hit h3 { color: #b45309; font-weight: 900; }
+
+.floor-hit h3 {
+  color: #b45309;
+  font-weight: 900;
+}
+
 .floor h3 {
   margin: 0 0 6px 0;
   font-size: 14px;
   color: #111827;
 }
+
 :deep(.tags) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 :deep(.tag) {
   display: inline-block;
   padding: 6px 10px;
@@ -606,37 +643,49 @@ text {
   border: 1px solid #e5e7eb;
   font-weight: 600;
 }
+
 :deep(.tag.hit) {
-  background: #fde68a; /* 班级高亮颜色 */
+  background: #fde68a;
+  /* 班级高亮颜色 */
   border-color: #f59e0b;
   color: #7c2d12;
   font-weight: 800;
 }
+
 :deep(.floor-hit) {
-  background: #fff7ed; /* 温暖高亮背景 */
+  background: #fff7ed;
+  /* 温暖高亮背景 */
   border: 1px solid #fdba74;
   border-radius: 8px;
   padding: 6px;
 }
-:deep(.floor-hit) h3 { color: #b45309; font-weight: 900; }
+
+:deep(.floor-hit) h3 {
+  color: #b45309;
+  font-weight: 900;
+}
+
 .empty {
   color: #6b7280;
   font-size: 14px;
 }
+
 .search {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
   margin-bottom: 10px;
 }
+
 .search input {
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid #e5e7eb;
 }
-@media (max-width: 980px) {
+
+@media (min-width: 980px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
   }
 }
 </style>

@@ -8,17 +8,10 @@ const props = defineProps({
   <div v-if="result" class="card">
     <div class="row">
       <span class="k">姓名</span
-      ><span class="v">{{ result.student_name }}</span>
+      ><span class="v">{{ result.student_name || result.name }}</span>
     </div>
     <div class="row">
       <span class="k">班级</span><span class="v">{{ result.class_name }}</span>
-    </div>
-    <div class="row">
-      <span class="k">教室</span
-      ><span class="v"
-        >{{ result.classroom_building }} {{ result.classroom_room }}
-        {{ result.classroom_floor || "" }}</span
-      >
     </div>
   </div>
   <div v-else class="empty">暂无数据</div>
